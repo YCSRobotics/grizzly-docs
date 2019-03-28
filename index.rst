@@ -8,8 +8,8 @@ Welcome to Grizzly-Docs's documentation!
 
 Welcome to the Grizzly Robotics programming documentation. This website contains tutorials and resources for our beginner programmers. 
 
-Getting Startings
-==================
+Getting Started
+===============
 
 .. toctree::
    :maxdepth: 2
