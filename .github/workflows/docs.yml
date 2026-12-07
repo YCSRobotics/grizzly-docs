@@ -1,0 +1,52 @@
+name: Documentation Validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "requirements.txt"
+      - ".readthedocs.yaml"
+      - "README.md"
+      - ".github/workflows/docs.yml"
+  push:
+    branches:
+      - modernization-2027
+    paths:
+      - "docs/**"
+      - "requirements.txt"
+      - ".readthedocs.yaml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install documentation dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Build documentation with warnings as errors
+        run: python -m sphinx -E -W --keep-going -b html docs _build/html
+
+      - name: Check internal and external links
+        run: python -m sphinx -E -W --keep-going -b linkcheck docs _build/linkcheck
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check Markdown formatting
+        run: npx --yes prettier@3.6.2 --check "*.md" "docs/**/*.md"

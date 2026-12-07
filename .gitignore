@@ -1,1 +1,12 @@
-_build\
+_build/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+.DS_Store
+Thumbs.db
+*.log
